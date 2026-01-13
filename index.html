@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Letter</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background: radial-gradient(circle at top,#ffb6d9,#ff5fa2);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family: "Georgia", serif;
+}
+
+.wrapper{
+    width:90%;
+    max-width:420px;
+    perspective:1200px;
+    position: relative;
+}
+
+/* envelope */
+.envelope{
+    position:relative;
+    width:100%;
+    height:260px;
+    background: linear-gradient(145deg,#ff7bbd,#ff3f91);
+    border-radius:12px;
+    box-shadow:0 25px 60px rgba(255,60,150,0.6);
+    overflow:hidden;
+    z-index:1; /* envelope behind letter */
+}
+
+/* flap */
+.flap{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:55%;
+    background: linear-gradient(145deg,#ff9fd3,#ff4fa1);
+    clip-path: polygon(0 0,100% 0,50% 100%);
+    transform-origin: top;
+    transition:1.1s ease;
+    z-index:2; /* flap above envelope, below letter */
+    box-shadow:0 8px 15px rgba(0,0,0,0.25);
+}
+
+.flap.open{
+    transform: rotateX(180deg);
+}
+
+/* letter */
+.letter{
+    position:absolute;
+    bottom:-220px; /* hidden inside envelope initially */
+    left:6%;
+    width:88%;
+    height:220px;
+    background:linear-gradient(to bottom,#fff,#ffe6f2);
+    border-radius:10px;
+    padding:18px;
+    box-sizing:border-box;
+    box-shadow:0 15px 30px rgba(0,0,0,0.35);
+    transition: bottom 1.2s ease;
+    z-index:3; /* letter above flap & envelope */
+    transform-style: preserve-3d;
+}
+
+/* partially visible inside envelope */
+.letter.show{
+    bottom:25px;
+}
+
+/* full show above envelope */
+.letter.fullShow{
+    animation: popFlip 1s forwards;
+}
+
+@keyframes popFlip{
+    0%{
+        bottom:25px;
+        transform: rotateX(0deg);
+    }
+    50%{
+        bottom:140px;
+        transform: rotateX(180deg);
+    }
+    80%{
+        bottom:180px;
+        transform: rotateX(360deg);
+    }
+    100%{
+        bottom:200px;
+        transform: rotateX(360deg);
+    }
+}
+
+h2{
+    text-align:center;
+    color:#c2185b;
+    font-size:18px;
+    margin:0 0 10px 0;
+}
+
+p{
+    font-size:13px;
+    color:#444;
+    line-height:1.6;
+    text-align:center;
+}
+
+/* bottom folds */
+.leftFold, .rightFold{
+    position:absolute;
+    bottom:0;
+    width:50%;
+    height:100%;
+    background:linear-gradient(145deg,#ff6fae,#ff2f85);
+    z-index:1; /* behind letter */
+}
+
+.leftFold{
+    left:0;
+    clip-path: polygon(0 100%,100% 100%,0 0);
+}
+
+.rightFold{
+    right:0;
+    clip-path: polygon(100% 100%,0 100%,100% 0);
+}
+
+/* buttons */
+.buttons{
+    text-align:center;
+    margin-top:20px;
+}
+
+button{
+    padding:8px 22px;
+    border:none;
+    border-radius:20px;
+    margin:5px;
+    font-weight:bold;
+    color:white;
+    cursor:pointer;
+}
+
+.openBtn{background:#ff3f91;}
+.closeBtn{background:#d81b60;}
+.showBtn{background:#ff85b3;}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<div class="envelope">
+
+    <div class="flap" id="flap"></div>
+
+    <div class="letter" id="letter">
+        <h2>Happy Birthday, Ekra Apu! 🎂💗</h2>
+        <p>
+May Allah always keep you happy, healthy, and protected.  
+May He fill your life with beautiful smiles, success in studies,  
+and make you a pious and kind hearted person.  
+
+May all your halal dreams come true, In shaa Allah. 🤲✨  
+
+<br><br>
+Again Happy Birthday, little star! 🌟
+        </p>
+    </div>
+
+    <div class="leftFold"></div>
+    <div class="rightFold"></div>
+
+</div>
+
+<div class="buttons">
+    <button class="openBtn" onclick="openLetter()">OPEN</button>
+    <button class="closeBtn" onclick="closeLetter()">CLOSE</button>
+</div>
+
+</div>
+
+<script>
+let isOpened = false;
+
+function openLetter(){
+    const letter = document.getElementById("letter");
+    document.getElementById("flap").classList.add("open");
+    letter.classList.add("show");
+    isOpened = true;
+}
+
+function closeLetter(){
+    const letter = document.getElementById("letter");
+    document.getElementById("flap").classList.remove("open");
+    letter.classList.remove("show", "fullShow");
+    letter.style.animation = 'none'; // reset animation
+    void letter.offsetWidth; // trigger reflow
+    letter.style.animation = '';
+    isOpened = false;
+}
+
+function showFullLetter(){
+    if(isOpened){
+        const letter = document.getElementById("letter");
+        letter.classList.remove("fullShow"); // restart animation
+        void letter.offsetWidth;
+        letter.classList.add("fullShow");
+    }
+}
+</script>
+
+</body>
+</html>
